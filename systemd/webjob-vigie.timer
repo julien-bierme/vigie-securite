@@ -1,0 +1,24 @@
+#
+# Auteur       : Julien Bierme
+# Fichier      : webjob-vigie.timer
+# Description  : Timer systemd quotidien a 23h00 pour la vigie securite RSS.
+#
+################################################################################
+
+# ------------------------------------ #
+#    DEBUT      webjob-vigie.timer     #
+# ------------------------------------ #
+
+[Unit]
+Description=Timer quotidien vigie securite RSS
+
+[Timer]
+OnCalendar=*-*-* 23:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
+# ---------------------------------------------------------------------------- #
+#                                    FIN                                       #
+# ---------------------------------------------------------------------------- #

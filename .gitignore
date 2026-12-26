@@ -1,11 +1,18 @@
-# Configurations reelles et secrets (resides dans core/infra-ops)
+# Ne jamais versionner la vraie config ni les listes privees dans le depot public
 src/*.conf
 !src/*.conf.example
+src/rss2html.lien
+src/rss2html.args
 src/secrets.env
 *.vault.*
 *.secret
 *.key
 .env
-*.swp
+
+# Fichiers temporaires et sorties generees
+rss2html.html
+rss2html.temp
+log_rss.txt
 .DS_Store
 Thumbs.db
+*.swp

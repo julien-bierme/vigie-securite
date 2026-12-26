@@ -1,0 +1,45 @@
+#
+# Auteur       : Julien Bierme
+# Fichier      : rss2html.conf.example
+# Description  : Modele de configuration pour le script rss2html.bash.
+#
+################################################################################
+
+# ------------------------------------ #
+#    DEBUT      rss2html.conf          #
+# ------------------------------------ #
+
+# Repertoires de configuration, de travail et de publication web
+DOSSIER_CONF="/opt/web-scripts/vigie-securite"
+DOSSIER_DATA="/var/lib/webjobs/vigie-securite"
+DOSSIER_WEB="/var/www/html"
+
+# Fichiers de flux RSS, mots-cles, travail et sortie HTML
+FICRSS="$DOSSIER_CONF/rss2html.lien"
+ARGS="$DOSSIER_CONF/rss2html.args"
+RESULT="$DOSSIER_DATA/rss2html.html"
+TEMP="$DOSSIER_DATA/rss2html.temp"
+FICHIER_WEB="$DOSSIER_WEB/rss2html.html"
+
+# Decalage de date affiche dans le titre HTML (ex: "today" ou "tomorrow")
+DECALAGE_DATE_TITRE="tomorrow"
+
+# Verification connectivite HTTPS (evite ICMP souvent bloque en cloud)
+URL_TEST_RESEAU="https://www.cert.ssi.gouv.fr"
+
+# Flux a traitement dedie (balises specifiques)
+URL_ESANTE="https://cyberveille.esante.gouv.fr/alertes-et-vulnerabilites/rss.xml"
+
+# Timeouts reseau (secondes)
+TIMEOUT_WGET=10
+TIMEOUT_CURL=60
+
+# Envoi optionnel du rapport HTML par mail via msmtp (0 = desactive, 1 = actif)
+ACTIVER_MAIL=0
+EMAIL_EXPEDITEUR="alerts@example.com"
+EMAIL_DESTINATAIRE="destinataire@example.com"
+SUJET_MAIL="Vigie securite"
+
+# ---------------------------------------------------------------------------- #
+#                                    FIN                                       #
+# ---------------------------------------------------------------------------- #

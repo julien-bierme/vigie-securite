@@ -1,0 +1,32 @@
+#
+# Auteur       : Julien Bierme
+# Fichier      : webjob-vigie.service.example
+# Description  : Modele de service systemd confine pour rss2html.bash.
+#
+################################################################################
+
+# ------------------------------------ #
+#    DEBUT      webjob-vigie.service   #
+# ------------------------------------ #
+
+[Unit]
+Description=Execution quotidienne vigie securite RSS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=webjobs
+Group=webjobs
+SupplementaryGroups=www-data
+UMask=0027
+ExecStart=/opt/web-scripts/vigie-securite/rss2html.bash
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/webjobs/vigie-securite /var/www/html/rss2html.html
+
+# ---------------------------------------------------------------------------- #
+#                                    FIN                                       #
+# ---------------------------------------------------------------------------- #
