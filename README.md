@@ -1,6 +1,13 @@
 # Vigie Sécurité RSS (`vigie-securite`)
 
+![Architecture](https://img.shields.io/badge/Architecture-Docs--as--Code%20%7C%20SSOT-0f62fe)
+![Securite](https://img.shields.io/badge/Securite-Zero--Trust%20%7C%20Fail--Closed-198038)
+![Stack](https://img.shields.io/badge/Stack-Bash%20%7C%20Ansible%20%7C%20Forgejo%20CI-393939)
+![Licence](https://img.shields.io/badge/Licence-MIT-blue)
+
 Agrégateur quotidien 100 % statique de flux RSS cybersécurité écrit en Bash pur. Il collecte des bulletins d'alertes (CERT-FR, CISA, Cyberveille e-Santé, flux éditeurs), filtre les entrées selon une liste de mots-clés personnalisable, nettoie les entités HTML/CDATA et génère une page HTML autonome prête à être servie par un serveur web statique (Nginx, Caddy, Apache) ou envoyée par courriel via `msmtp`.
+
+==🔴**Démo journalière**== : **[julienbm.netlib.re/rss2html](https://julien.netlib.re/rss2html.html)**
 
 ---
 
@@ -113,7 +120,21 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now webjob-vigie.timer
 ```
 
-## 5. Configuration
+#### Installation alternative via crontab
+
+Alternativement, il est possible de copier l'intégralité des fichiers (hors webjob-vigie.service et webjob-vigie.timer) dans le dossier de votre choix et cofigurer l'automatisme via un crontab sur l'utilisateur de votre choix :
+
+``` bash
+crontab -e -u USER
+
+# Puis copier les lignes suivante
+
+# m h  dom mon dow   command
+SHELL=/bin/bash
+00 23 * * * /chemin/vers/rss2html.bash > /chemin/vers/log_rss.txt
+59 23 * * * cp -f /chemin/vers/rss2html.html /var/www/html/
+```
+## 6. Configuration
 
 Éditez `/opt/web-scripts/vigie-securite/rss2html.conf` :
 
