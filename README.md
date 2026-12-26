@@ -7,7 +7,7 @@
 
 Agrégateur quotidien 100 % statique de flux RSS cybersécurité écrit en Bash pur. Il collecte des bulletins d'alertes (CERT-FR, CISA, Cyberveille e-Santé, flux éditeurs), filtre les entrées selon une liste de mots-clés personnalisable, nettoie les entités HTML/CDATA et génère une page HTML autonome prête à être servie par un serveur web statique (Nginx, Caddy, Apache) ou envoyée par courriel via `msmtp`.
 
-==🔴**Démo journalière**== : **[julienbm.netlib.re/rss2html](https://julien.netlib.re/rss2html.html)**
+==🔴**Démo journalière**== : **[Lien d'une page journalière sur mon site vitrine](https://link.infini.fr/vigie)**
 
 ---
 
