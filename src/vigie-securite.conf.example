@@ -1,0 +1,17 @@
+#
+# Auteur       : Julien Bierme
+# Fichier      : vigie-securite.conf.example
+# Description  : Modele de configuration pour vigie-securite.
+#
+################################################################################
+
+# ------------------------------------ #
+#    DEBUT      vigie-securite.conf    #
+# ------------------------------------ #
+
+# Parametres generiques a adapter dans votre environnement
+CHEMIN_TRAVAIL="/var/lib/vigie-securite"
+
+# ---------------------------------------------------------------------------- #
+#                                    FIN                                       #
+# ---------------------------------------------------------------------------- #

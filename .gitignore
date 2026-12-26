@@ -1,0 +1,11 @@
+# Configurations reelles et secrets (resides dans core/infra-ops)
+src/*.conf
+!src/*.conf.example
+src/secrets.env
+*.vault.*
+*.secret
+*.key
+.env
+*.swp
+.DS_Store
+Thumbs.db
